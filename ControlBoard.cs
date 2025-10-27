@@ -70,7 +70,7 @@ namespace Hermes2
    //setActivity(HermesEnums.ActivityStatus.inactive);
    settingsPanel.Visible = false;
    controlContainer.Visible = false;
-   Program.mainForm.Opacity = .5;
+   Program.mainForm.Opacity = .75;
   }
 
   private void activityLabel_Click(object sender, EventArgs e)
@@ -201,12 +201,72 @@ namespace Hermes2
   private void talkTransmitButton_MouseDown(object sender, MouseEventArgs e)
   {
    setActivity(HermesEnums.ActivityStatus.tx);
+   GlobalConfiguration.dispatcherToRadio.pause = false;
+   Console.WriteLine("Unpausing.");
   }
 
   private void talkTransmitButton_MouseUp(object sender, MouseEventArgs e)
   {
    setActivity(HermesEnums.ActivityStatus.rx);
-
+   GlobalConfiguration.dispatcherToRadio.pause = true;
   }
+
+  private AudioLooper? looper;
+
+  private void jobAlertButton_MouseDown(object sender, MouseEventArgs e)
+  {
+   setActivity(HermesEnums.ActivityStatus.tx);
+   if (looper != null)
+   {
+    looper.Dispose();
+   }
+   looper = new AudioLooper("C:/Tones/Job.wav", GlobalConfiguration.dispatcherToRadio.bwp);
+   looper.StartLoop();
+  }
+
+  private void alertButton_MouseUp(object sender, MouseEventArgs e)
+  {
+   setActivity(HermesEnums.ActivityStatus.rx);
+   if (looper != null)
+   {
+    looper.Dispose();
+   }
+  }
+
+  private void announcementButton_MouseDown(object sender, MouseEventArgs e)
+  {
+   setActivity(HermesEnums.ActivityStatus.tx);
+   if (looper != null)
+   {
+    looper.Dispose();
+   }
+   looper = new AudioLooper("C:/Tones/Announcement.wav", GlobalConfiguration.dispatcherToRadio.bwp);
+   looper.StartLoop();
+  }
+
+
+  private void clearButton_MouseDown(object sender, MouseEventArgs e)
+  {
+   setActivity(HermesEnums.ActivityStatus.tx);
+   if (looper != null)
+   {
+    looper.Dispose();
+   }
+   looper = new AudioLooper("C:/Tones/Panic.wav", GlobalConfiguration.dispatcherToRadio.bwp);
+   looper.StartLoop();
+  }
+
+  private void priorityButton_MouseDown(object sender, MouseEventArgs e)
+  {
+   setActivity(HermesEnums.ActivityStatus.tx);
+   if (looper != null)
+   {
+    looper.Dispose();
+   }
+   looper = new AudioLooper("C:/Tones/Priority.wav", GlobalConfiguration.dispatcherToRadio.bwp);
+   looper.StartLoop();
+  }
+
+
  }
 }

@@ -50,22 +50,7 @@ namespace Hermes2
    wIN.WaveFormat = format;
    wIN.DataAvailable += (s, e) =>
    {
-    long average = 0;
-
-    double sumOfSquares = e.Buffer.Sum(s => s * s);
-    int rms = (int) Math.Sqrt(sumOfSquares / e.Buffer.Length);
-
-    //bool isCurrentlySilent = rms < _threshold;
-
-
-    foreach (byte b in e.Buffer)
-     average += b;
-
-    average = average / e.Buffer.LongLength;
-    if (average > 80)
-    {
      bwp.AddSamples(e.Buffer, 0, e.BytesRecorded);
-    }
    };
 
    wOUT.Play();

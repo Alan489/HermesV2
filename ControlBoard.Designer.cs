@@ -33,6 +33,10 @@ namespace Hermes2
    activityLight = new Label();
    activityLabel = new Label();
    controlContainer = new Panel();
+   button4 = new Button();
+   button3 = new Button();
+   button2 = new Button();
+   jobAlertButton = new Button();
    talkTransmitButton = new Button();
    settingsPanel = new Panel();
    dispatcherOutputSelect = new ListBox();
@@ -46,10 +50,6 @@ namespace Hermes2
    dispatcherInputSelect = new ListBox();
    label3 = new Label();
    settings = new Button();
-   button1 = new Button();
-   button2 = new Button();
-   button3 = new Button();
-   button4 = new Button();
    controlContainer.SuspendLayout();
    settingsPanel.SuspendLayout();
    SuspendLayout();
@@ -81,7 +81,7 @@ namespace Hermes2
    controlContainer.Controls.Add(button4);
    controlContainer.Controls.Add(button3);
    controlContainer.Controls.Add(button2);
-   controlContainer.Controls.Add(button1);
+   controlContainer.Controls.Add(jobAlertButton);
    controlContainer.Controls.Add(talkTransmitButton);
    controlContainer.Controls.Add(settingsPanel);
    controlContainer.Controls.Add(settings);
@@ -92,6 +92,50 @@ namespace Hermes2
    controlContainer.Size = new Size(687, 333);
    controlContainer.TabIndex = 2;
    controlContainer.MouseLeave += Hermes_MouseLeave;
+   // 
+   // button4
+   // 
+   button4.Location = new Point(6, 48);
+   button4.Name = "button4";
+   button4.Size = new Size(112, 34);
+   button4.TabIndex = 16;
+   button4.Text = "PRIORITY";
+   button4.UseVisualStyleBackColor = true;
+   button4.MouseDown += priorityButton_MouseDown;
+   button4.MouseUp += alertButton_MouseUp;
+   // 
+   // button3
+   // 
+   button3.Location = new Point(436, 8);
+   button3.Name = "button3";
+   button3.Size = new Size(126, 34);
+   button3.TabIndex = 15;
+   button3.Text = "CLEAR AIR";
+   button3.UseVisualStyleBackColor = true;
+   button3.MouseDown += clearButton_MouseDown;
+   button3.MouseUp += alertButton_MouseUp;
+   // 
+   // button2
+   // 
+   button2.Location = new Point(242, 8);
+   button2.Name = "button2";
+   button2.Size = new Size(188, 34);
+   button2.TabIndex = 14;
+   button2.Text = "ANNOUNCEMENT";
+   button2.UseVisualStyleBackColor = true;
+   button2.MouseDown += announcementButton_MouseDown;
+   button2.MouseUp += alertButton_MouseUp;
+   // 
+   // jobAlertButton
+   // 
+   jobAlertButton.Location = new Point(124, 8);
+   jobAlertButton.Name = "jobAlertButton";
+   jobAlertButton.Size = new Size(112, 34);
+   jobAlertButton.TabIndex = 13;
+   jobAlertButton.Text = "JOB ALERT";
+   jobAlertButton.UseVisualStyleBackColor = true;
+   jobAlertButton.MouseDown += jobAlertButton_MouseDown;
+   jobAlertButton.MouseUp += alertButton_MouseUp;
    // 
    // talkTransmitButton
    // 
@@ -227,42 +271,6 @@ namespace Hermes2
    settings.Click += settings_Click;
    settings.MouseLeave += Hermes_MouseLeave;
    // 
-   // button1
-   // 
-   button1.Location = new Point(124, 8);
-   button1.Name = "button1";
-   button1.Size = new Size(112, 34);
-   button1.TabIndex = 13;
-   button1.Text = "JOB ALERT";
-   button1.UseVisualStyleBackColor = true;
-   // 
-   // button2
-   // 
-   button2.Location = new Point(242, 8);
-   button2.Name = "button2";
-   button2.Size = new Size(188, 34);
-   button2.TabIndex = 14;
-   button2.Text = "ANNOUNCEMENT";
-   button2.UseVisualStyleBackColor = true;
-   // 
-   // button3
-   // 
-   button3.Location = new Point(436, 8);
-   button3.Name = "button3";
-   button3.Size = new Size(126, 34);
-   button3.TabIndex = 15;
-   button3.Text = "CLEAR AIR";
-   button3.UseVisualStyleBackColor = true;
-   // 
-   // button4
-   // 
-   button4.Location = new Point(6, 48);
-   button4.Name = "button4";
-   button4.Size = new Size(112, 34);
-   button4.TabIndex = 16;
-   button4.Text = "PRIORITY";
-   button4.UseVisualStyleBackColor = true;
-   // 
    // Hermes
    // 
    AutoScaleDimensions = new SizeF(10F, 25F);
@@ -335,6 +343,6 @@ namespace Hermes2
   private Button button4;
   private Button button3;
   private Button button2;
-  private Button button1;
+  private Button jobAlertButton;
  }
 }
