@@ -42,6 +42,7 @@ namespace Hermes2
 
    bwp = new BufferedWaveProvider(format);
    bwp.DiscardOnBufferOverflow = true;
+   bwp.BufferDuration = TimeSpan.FromSeconds(15);
 
    wOUT = new WasapiOut(OUT, AudioClientShareMode.Shared, false, 10);
    wOUT.Init(bwp);

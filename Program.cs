@@ -1,3 +1,4 @@
+using Hermes2.Apollo;
 using NAudio.CoreAudioApi;
 using System.Runtime.InteropServices;
 using static Hermes2.HermesEnums;
@@ -12,6 +13,8 @@ namespace Hermes2
   /// 
 
   public static Hermes mainForm;
+  public static HttpClient httpClient;
+  
 
 #if DEBUG
   [DllImport("kernel32.dll", SetLastError = true)]
@@ -26,13 +29,16 @@ namespace Hermes2
    // see https://aka.ms/applicationconfiguration.
    ApplicationConfiguration.Initialize();
    mainForm = new Hermes();
-   Thread t = new Thread(testThread);
+   //Thread t = new Thread(testThread);
    //t.Start();
 
 #if DEBUG
    AllocConsole();
 #endif
 
+   Pager.thread = new Thread(Pager.PageRunner);
+   Pager.thread.Start();
+   httpClient = new HttpClient();
 
    Application.Run(mainForm);
   }

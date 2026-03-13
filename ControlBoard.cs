@@ -1,4 +1,8 @@
+using Hermes2.Apollo;
+using InTheHand.Net.Sockets;
 using NAudio.CoreAudioApi;
+using System.IO.Ports;
+using System.Speech.Synthesis;
 
 namespace Hermes2
 {
@@ -33,6 +37,13 @@ namespace Hermes2
     radioInputSelect.Items.Add(device.FriendlyName);
     dispatcherInputSelect.Items.Add(device.FriendlyName);
    }
+
+   foreach (InstalledVoice speech in (new SpeechSynthesizer()).GetInstalledVoices())
+   {
+    speechSelector.Items.Add(speech.VoiceInfo.Name);
+   }
+
+   refreshComDevices();
 
   }
 
@@ -89,7 +100,7 @@ namespace Hermes2
    if (device == null)
     return;
 
-   Console.WriteLine("radioInputSelect " + radioInputSelect.SelectedItem);
+
    GlobalConfiguration.radioIn = device;
 
   }
@@ -106,7 +117,7 @@ namespace Hermes2
    if (device == null)
     return;
 
-   Console.WriteLine("radioOutputSelect " + radioOutputSelect.SelectedItem);
+
    GlobalConfiguration.radioOut = device;
 
   }
@@ -123,7 +134,6 @@ namespace Hermes2
    if (device == null)
     return;
 
-   Console.WriteLine("dispatcherInputSelect " + dispatcherInputSelect.SelectedItem);
    GlobalConfiguration.dispatcherIn = device;
 
 
@@ -140,7 +150,7 @@ namespace Hermes2
    if (device == null)
     return;
 
-   Console.WriteLine("dispatcherOutputSelect " + dispatcherOutputSelect.SelectedItem);
+
    GlobalConfiguration.dispatcherOut = device;
 
   }
@@ -200,21 +210,31 @@ namespace Hermes2
 
   private void talkTransmitButton_MouseDown(object sender, MouseEventArgs e)
   {
+   if (GlobalConfiguration.transmitting)
+    return;
+   GlobalConfiguration.transmitting = true;
    setActivity(HermesEnums.ActivityStatus.tx);
    GlobalConfiguration.dispatcherToRadio.pause = false;
-   Console.WriteLine("Unpausing.");
+   if (GlobalConfiguration.comControl != null)
+    GlobalConfiguration.comControl.pressPTT();
   }
 
   private void talkTransmitButton_MouseUp(object sender, MouseEventArgs e)
   {
+   GlobalConfiguration.transmitting = false;
    setActivity(HermesEnums.ActivityStatus.rx);
    GlobalConfiguration.dispatcherToRadio.pause = true;
+   if (GlobalConfiguration.comControl != null)
+    GlobalConfiguration.comControl.releasePTT();
   }
 
   private AudioLooper? looper;
 
   private void jobAlertButton_MouseDown(object sender, MouseEventArgs e)
   {
+   if (GlobalConfiguration.transmitting)
+    return;
+   GlobalConfiguration.transmitting = true;
    setActivity(HermesEnums.ActivityStatus.tx);
    if (looper != null)
    {
@@ -222,19 +242,27 @@ namespace Hermes2
    }
    looper = new AudioLooper("C:/Tones/Job.wav", GlobalConfiguration.dispatcherToRadio.bwp);
    looper.StartLoop();
+   if (GlobalConfiguration.comControl != null)
+    GlobalConfiguration.comControl.pressPTT();
   }
 
   private void alertButton_MouseUp(object sender, MouseEventArgs e)
   {
+   GlobalConfiguration.transmitting = false;
    setActivity(HermesEnums.ActivityStatus.rx);
    if (looper != null)
    {
     looper.Dispose();
    }
+   if (GlobalConfiguration.comControl != null)
+    GlobalConfiguration.comControl.releasePTT();
   }
 
   private void announcementButton_MouseDown(object sender, MouseEventArgs e)
   {
+   if (GlobalConfiguration.transmitting)
+    return;
+   GlobalConfiguration.transmitting = true;
    setActivity(HermesEnums.ActivityStatus.tx);
    if (looper != null)
    {
@@ -242,11 +270,16 @@ namespace Hermes2
    }
    looper = new AudioLooper("C:/Tones/Announcement.wav", GlobalConfiguration.dispatcherToRadio.bwp);
    looper.StartLoop();
+   if (GlobalConfiguration.comControl != null)
+    GlobalConfiguration.comControl.pressPTT();
   }
 
 
   private void clearButton_MouseDown(object sender, MouseEventArgs e)
   {
+   if (GlobalConfiguration.transmitting)
+    return;
+   GlobalConfiguration.transmitting = true;
    setActivity(HermesEnums.ActivityStatus.tx);
    if (looper != null)
    {
@@ -254,10 +287,15 @@ namespace Hermes2
    }
    looper = new AudioLooper("C:/Tones/Panic.wav", GlobalConfiguration.dispatcherToRadio.bwp);
    looper.StartLoop();
+   if (GlobalConfiguration.comControl != null)
+    GlobalConfiguration.comControl.pressPTT();
   }
 
   private void priorityButton_MouseDown(object sender, MouseEventArgs e)
   {
+   if (GlobalConfiguration.transmitting)
+    return;
+   GlobalConfiguration.transmitting = true;
    setActivity(HermesEnums.ActivityStatus.tx);
    if (looper != null)
    {
@@ -265,8 +303,104 @@ namespace Hermes2
    }
    looper = new AudioLooper("C:/Tones/Priority.wav", GlobalConfiguration.dispatcherToRadio.bwp);
    looper.StartLoop();
+   if (GlobalConfiguration.comControl != null)
+    GlobalConfiguration.comControl.pressPTT();
   }
 
+  private void button5_Click(object sender, EventArgs e)
+  {
+   refreshComDevices();
+  }
 
+  private void refreshComDevices()
+  {
+   comPortSelector.Items.Clear();
+   List<string> ports = SerialPort.GetPortNames().ToList();
+   ports.Sort();
+   foreach (string s in ports)
+    comPortSelector.Items.Add(s);
+  }
+
+  private void restartCOM_Click(object sender, EventArgs e)
+  {
+   try
+   {
+    if (GlobalConfiguration.comControl != null)
+     GlobalConfiguration.comControl.Dispose();
+   }
+   catch (Exception ex)
+   {
+   }
+
+   try
+   {
+    GlobalConfiguration.comControl = new ComControl((comPortSelector.SelectedItem ?? "").ToString() ?? "");
+   }
+   catch (Exception ex)
+   {
+   }
+
+  }
+
+  private void settingsPanel_Paint(object sender, PaintEventArgs e)
+  {
+
+  }
+
+  private void label6_Click(object sender, EventArgs e)
+  {
+
+  }
+
+  private void label9_Click(object sender, EventArgs e)
+  {
+
+  }
+
+  private void apolloLoginButton_Click(object sender, EventArgs e)
+  {
+   GlobalConfiguration.webURL = apolloURL.Text;
+   GlobalConfiguration.webUsername = apolloUser.Text;
+   GlobalConfiguration.webPassword = apolloPass.Text;
+   Task.Run(ApolloConnect.login);
+  }
+
+  private void acceptPagingYes_Click(object sender, EventArgs e)
+  {
+   ApolloConnect.startThread();
+  }
+
+  private void acceptPagingNo_Click(object sender, EventArgs e)
+  {
+   ApolloConnect.killThread();
+  }
+
+  private void talkTransmitButton_Click(object sender, EventArgs e)
+  {
+
+  }
+
+  private void speechSelector_SelectedIndexChanged(object sender, EventArgs e)
+  {
+   GlobalConfiguration.speechPerson = speechSelector.SelectedItem.ToString();
+  }
+
+  private void BTRefresh_Click(object sender, EventArgs e)
+  {
+   BluetoothClient btClient = new BluetoothClient();
+   BTDeviceList.Items.Clear();
+   foreach (BluetoothDeviceInfo btInfo in btClient.PairedDevices)
+   {
+    if (btInfo.Connected)
+    {
+     BTDeviceList.Items.Add(btInfo.DeviceName);
+    }
+   }
+  }
+
+  private void button6_Click(object sender, EventArgs e)
+  {
+   new BTController(BTDeviceList.SelectedItem.ToString());
+  }
  }
 }

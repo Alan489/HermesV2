@@ -19,5 +19,16 @@ namespace Hermes2
   public static AudioPatcher radioToDispatcher { get; set; }
   public static AudioPatcher dispatcherToRadio { get; set; }
 
+  public static ComControl comControl {  get; set; }
+
+  public static string webURL { get; set; }
+  public static string webUsername { get; set; }
+  public static string webPassword { get; set; }
+  public static bool doVoiceAnnouncements { get; set; } = false;
+
+  public static string speechPerson { get; set; }
+
+  public static bool transmitting { get; set; } = false;
+
  }
 }

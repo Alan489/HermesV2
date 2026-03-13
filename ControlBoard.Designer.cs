@@ -1,4 +1,5 @@
-﻿using static Hermes2.HermesEnums;
+﻿using System.Speech.Synthesis;
+using static Hermes2.HermesEnums;
 
 namespace Hermes2
 {
@@ -8,6 +9,7 @@ namespace Hermes2
   ///  Required designer variable.
   /// </summary>
   private System.ComponentModel.IContainer components = null;
+  public static SynchronizationContext UISyncContext;
 
   /// <summary>
   ///  Clean up any resources being used.
@@ -39,6 +41,25 @@ namespace Hermes2
    jobAlertButton = new Button();
    talkTransmitButton = new Button();
    settingsPanel = new Panel();
+   button6 = new Button();
+   BTRefresh = new Button();
+   label9 = new Label();
+   BTDeviceList = new ListBox();
+   speechSelector = new ListBox();
+   apolloResponse = new Label();
+   acceptPagingNo = new Button();
+   acceptPagingYes = new Button();
+   apolloLoginButton = new Button();
+   label8 = new Label();
+   apolloPass = new TextBox();
+   label7 = new Label();
+   apolloUser = new TextBox();
+   apolloURL = new TextBox();
+   label6 = new Label();
+   restartCOM = new Button();
+   button5 = new Button();
+   label5 = new Label();
+   comPortSelector = new ListBox();
    dispatcherOutputSelect = new ListBox();
    radioInputSelect = new ListBox();
    audioRestart = new Button();
@@ -86,10 +107,10 @@ namespace Hermes2
    controlContainer.Controls.Add(settingsPanel);
    controlContainer.Controls.Add(settings);
    controlContainer.ForeColor = SystemColors.ActiveCaptionText;
-   controlContainer.Location = new Point(154, 40);
+   controlContainer.Location = new Point(150, 57);
    controlContainer.Name = "controlContainer";
    controlContainer.Padding = new Padding(15);
-   controlContainer.Size = new Size(687, 333);
+   controlContainer.Size = new Size(1261, 547);
    controlContainer.TabIndex = 2;
    controlContainer.MouseLeave += Hermes_MouseLeave;
    // 
@@ -145,11 +166,31 @@ namespace Hermes2
    talkTransmitButton.TabIndex = 12;
    talkTransmitButton.Text = "TALK";
    talkTransmitButton.UseVisualStyleBackColor = true;
+   talkTransmitButton.Click += talkTransmitButton_Click;
    talkTransmitButton.MouseDown += talkTransmitButton_MouseDown;
    talkTransmitButton.MouseUp += talkTransmitButton_MouseUp;
    // 
    // settingsPanel
    // 
+   settingsPanel.Controls.Add(button6);
+   settingsPanel.Controls.Add(BTRefresh);
+   settingsPanel.Controls.Add(label9);
+   settingsPanel.Controls.Add(BTDeviceList);
+   settingsPanel.Controls.Add(speechSelector);
+   settingsPanel.Controls.Add(apolloResponse);
+   settingsPanel.Controls.Add(acceptPagingNo);
+   settingsPanel.Controls.Add(acceptPagingYes);
+   settingsPanel.Controls.Add(apolloLoginButton);
+   settingsPanel.Controls.Add(label8);
+   settingsPanel.Controls.Add(apolloPass);
+   settingsPanel.Controls.Add(label7);
+   settingsPanel.Controls.Add(apolloUser);
+   settingsPanel.Controls.Add(apolloURL);
+   settingsPanel.Controls.Add(label6);
+   settingsPanel.Controls.Add(restartCOM);
+   settingsPanel.Controls.Add(button5);
+   settingsPanel.Controls.Add(label5);
+   settingsPanel.Controls.Add(comPortSelector);
    settingsPanel.Controls.Add(dispatcherOutputSelect);
    settingsPanel.Controls.Add(radioInputSelect);
    settingsPanel.Controls.Add(audioRestart);
@@ -162,9 +203,180 @@ namespace Hermes2
    settingsPanel.Controls.Add(label3);
    settingsPanel.Location = new Point(112, 105);
    settingsPanel.Name = "settingsPanel";
-   settingsPanel.Size = new Size(557, 210);
+   settingsPanel.Size = new Size(1131, 424);
    settingsPanel.TabIndex = 11;
    settingsPanel.Visible = false;
+   settingsPanel.Paint += settingsPanel_Paint;
+   // 
+   // button6
+   // 
+   button6.Location = new Point(130, 365);
+   button6.Name = "button6";
+   button6.Size = new Size(106, 34);
+   button6.TabIndex = 28;
+   button6.Text = "Connect";
+   button6.UseVisualStyleBackColor = true;
+   button6.Click += button6_Click;
+   // 
+   // BTRefresh
+   // 
+   BTRefresh.Location = new Point(13, 365);
+   BTRefresh.Name = "BTRefresh";
+   BTRefresh.Size = new Size(106, 34);
+   BTRefresh.TabIndex = 17;
+   BTRefresh.Text = "Refresh";
+   BTRefresh.UseVisualStyleBackColor = true;
+   BTRefresh.Click += BTRefresh_Click;
+   // 
+   // label9
+   // 
+   label9.AutoSize = true;
+   label9.Location = new Point(387, 334);
+   label9.Name = "label9";
+   label9.Size = new Size(87, 25);
+   label9.TabIndex = 27;
+   label9.Text = "BT Device";
+   // 
+   // BTDeviceList
+   // 
+   BTDeviceList.Location = new Point(13, 330);
+   BTDeviceList.Name = "BTDeviceList";
+   BTDeviceList.Size = new Size(367, 29);
+   BTDeviceList.TabIndex = 26;
+   // 
+   // speechSelector
+   // 
+   speechSelector.Location = new Point(545, 195);
+   speechSelector.Name = "speechSelector";
+   speechSelector.Size = new Size(367, 29);
+   speechSelector.TabIndex = 25;
+   speechSelector.SelectedIndexChanged += speechSelector_SelectedIndexChanged;
+   // 
+   // apolloResponse
+   // 
+   apolloResponse.AutoSize = true;
+   apolloResponse.Location = new Point(545, 156);
+   apolloResponse.Name = "apolloResponse";
+   apolloResponse.Size = new Size(129, 25);
+   apolloResponse.TabIndex = 24;
+   apolloResponse.Text = "Waiting entry...";
+   apolloResponse.Click += label9_Click;
+   // 
+   // acceptPagingNo
+   // 
+   acceptPagingNo.Location = new Point(841, 115);
+   acceptPagingNo.Name = "acceptPagingNo";
+   acceptPagingNo.Size = new Size(170, 34);
+   acceptPagingNo.TabIndex = 23;
+   acceptPagingNo.Text = "Reject Pages";
+   acceptPagingNo.UseVisualStyleBackColor = true;
+   acceptPagingNo.Click += acceptPagingNo_Click;
+   // 
+   // acceptPagingYes
+   // 
+   acceptPagingYes.Location = new Point(662, 115);
+   acceptPagingYes.Name = "acceptPagingYes";
+   acceptPagingYes.Size = new Size(170, 34);
+   acceptPagingYes.TabIndex = 22;
+   acceptPagingYes.Text = "Accept Pages";
+   acceptPagingYes.UseVisualStyleBackColor = true;
+   acceptPagingYes.Click += acceptPagingYes_Click;
+   // 
+   // apolloLoginButton
+   // 
+   apolloLoginButton.Location = new Point(544, 115);
+   apolloLoginButton.Name = "apolloLoginButton";
+   apolloLoginButton.Size = new Size(112, 34);
+   apolloLoginButton.TabIndex = 21;
+   apolloLoginButton.Text = "Log in";
+   apolloLoginButton.UseVisualStyleBackColor = true;
+   apolloLoginButton.Click += apolloLoginButton_Click;
+   // 
+   // label8
+   // 
+   label8.AutoSize = true;
+   label8.Location = new Point(918, 84);
+   label8.Name = "label8";
+   label8.Size = new Size(104, 25);
+   label8.TabIndex = 20;
+   label8.Text = "Apollo Pass";
+   // 
+   // apolloPass
+   // 
+   apolloPass.Location = new Point(544, 78);
+   apolloPass.Name = "apolloPass";
+   apolloPass.PasswordChar = '*';
+   apolloPass.Size = new Size(368, 31);
+   apolloPass.TabIndex = 19;
+   // 
+   // label7
+   // 
+   label7.AutoSize = true;
+   label7.Location = new Point(918, 47);
+   label7.Name = "label7";
+   label7.Size = new Size(105, 25);
+   label7.TabIndex = 18;
+   label7.Text = "Apollo User";
+   // 
+   // apolloUser
+   // 
+   apolloUser.Location = new Point(544, 41);
+   apolloUser.Name = "apolloUser";
+   apolloUser.Size = new Size(368, 31);
+   apolloUser.TabIndex = 17;
+   // 
+   // apolloURL
+   // 
+   apolloURL.Location = new Point(544, 4);
+   apolloURL.Name = "apolloURL";
+   apolloURL.Size = new Size(368, 31);
+   apolloURL.TabIndex = 16;
+   // 
+   // label6
+   // 
+   label6.AutoSize = true;
+   label6.Location = new Point(918, 10);
+   label6.Name = "label6";
+   label6.Size = new Size(163, 25);
+   label6.TabIndex = 15;
+   label6.Text = "Apollo System URL";
+   label6.Click += label6_Click;
+   // 
+   // restartCOM
+   // 
+   restartCOM.Location = new Point(228, 244);
+   restartCOM.Name = "restartCOM";
+   restartCOM.Size = new Size(152, 34);
+   restartCOM.TabIndex = 13;
+   restartCOM.Text = "Restart COM";
+   restartCOM.UseVisualStyleBackColor = true;
+   restartCOM.Click += restartCOM_Click;
+   // 
+   // button5
+   // 
+   button5.Location = new Point(13, 244);
+   button5.Name = "button5";
+   button5.Size = new Size(209, 34);
+   button5.TabIndex = 12;
+   button5.Text = "Refresh COM Devices";
+   button5.UseVisualStyleBackColor = true;
+   button5.Click += button5_Click;
+   // 
+   // label5
+   // 
+   label5.AutoSize = true;
+   label5.Location = new Point(386, 213);
+   label5.Name = "label5";
+   label5.Size = new Size(92, 25);
+   label5.TabIndex = 11;
+   label5.Text = "COM port";
+   // 
+   // comPortSelector
+   // 
+   comPortSelector.Location = new Point(13, 209);
+   comPortSelector.Name = "comPortSelector";
+   comPortSelector.Size = new Size(367, 29);
+   comPortSelector.TabIndex = 10;
    // 
    // dispatcherOutputSelect
    // 
@@ -262,7 +474,7 @@ namespace Hermes2
    // 
    // settings
    // 
-   settings.Location = new Point(0, 105);
+   settings.Location = new Point(456, 48);
    settings.Name = "settings";
    settings.Size = new Size(106, 34);
    settings.TabIndex = 10;
@@ -278,7 +490,7 @@ namespace Hermes2
    AutoSize = true;
    AutoSizeMode = AutoSizeMode.GrowAndShrink;
    BackColor = Color.FromArgb(64, 64, 64);
-   ClientSize = new Size(2274, 450);
+   ClientSize = new Size(2274, 1019);
    Controls.Add(controlContainer);
    Controls.Add(activityLabel);
    Controls.Add(activityLight);
@@ -344,5 +556,24 @@ namespace Hermes2
   private Button button3;
   private Button button2;
   private Button jobAlertButton;
+  private Button restartCOM;
+  private Button button5;
+  private Label label5;
+  private ListBox comPortSelector;
+  private Label label6;
+  private TextBox apolloURL;
+  private Label label8;
+  private TextBox apolloPass;
+  private Label label7;
+  private TextBox apolloUser;
+  public Label apolloResponse;
+  private Button acceptPagingNo;
+  private Button acceptPagingYes;
+  private Button apolloLoginButton;
+  private ListBox speechSelector;
+  private ListBox BTDeviceList;
+  private Label label9;
+  private Button button6;
+  private Button BTRefresh;
  }
 }
